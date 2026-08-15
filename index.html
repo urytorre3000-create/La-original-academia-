@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophia Velasquez | La Teacher de Inglés</title>
+    <style>
+        /* Variables y Reseteo */
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* Navegación */
+        header { background: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .nav-links a { margin-left: 1.5rem; text-decoration: none; color: var(--gray); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 5rem 1rem; background: linear-gradient(rgba(79, 70, 229, 0.1), rgba(79, 70, 229, 0.05)); }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark); }
+        .hero p { font-size: 1.2rem; color: var(--gray); max-width: 600px; margin: 0 auto 2rem; }
+
+        /* Sección de Cursos */
+        .courses-section { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .courses-section h2 { font-size: 2rem; margin-bottom: 3rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s; text-align: left; border: 1px solid #E5E7EB; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .card .level { display: inline-block; padding: 0.2rem 0.8rem; background: #EEF2FF; color: var(--primary); border-radius: 20px; font-size: 0.875rem; margin-bottom: 1rem; font-weight: 600; }
+        .card ul { list-style: none; margin-bottom: 1.5rem; color: var(--gray); }
+        .card ul li { margin-bottom: 0.5rem; }
+        .card ul li::before { content: "✓ "; color: var(--primary); font-weight: bold; }
+        .price { font-size: 2rem; font-weight: 700; color: var(--dark); margin-bottom: 1.5rem; display: block; }
+        
+        /* Botones */
+        .btn { display: inline-block; width: 100%; padding: 1rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center; transition: opacity 0.3s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        /* Modal de Pasarela de Pago */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 400px; position: relative; }
+        .close-btn { position: absolute; top: 1rem; right: 1.5rem; font-size: 1.5rem; cursor: pointer; color: var(--gray); }
+        .modal-header { text-align: center; margin-bottom: 1.5rem; }
+        .payment-methods { display: flex; flex-direction: column; gap: 1rem; }
+        
+        .btn-stripe { background: #635BFF; color: white; }
+        .btn-paypal { background: #FFC439; color: #000; }
+        .btn-whatsapp { background: #25D366; color: white; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Sophia Velasquez</div>
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#cursos">Cursos</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Habla Inglés con Confianza</h1>
+        <p>Aprende a tu propio ritmo con clases dinámicas, enfocadas en conversación y adaptadas a tus necesidades reales. ¡Lleva tu inglés al siguiente nivel!</p>
+    </section>
+
+    <section class="courses-section" id="cursos">
+        <h2>Elige tu plan de estudio</h2>
+        <div class="grid">
+            
+            <!-- Curso 1 -->
+            <div class="card">
+                <span class="level">Nivel Básico</span>
+                <h3>Inglés desde Cero</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray);">Ideal para quienes no tienen conocimientos previos.</p>
+                <ul>
+                    <li>Vocabulario esencial</li>
+                    <li>Gramática básica</li>
+                    <li>Ejercicios prácticos</li>
+                </ul>
+                <span class="price">$30<span style="font-size: 1rem; font-weight: normal;">/mes</span></span>
+                <button class="btn btn-primary" onclick="openPaymentModal('Inglés desde Cero', 30)">Inscribirme</button>
+            </div>
+
+            <!-- Curso 2 -->
+            <div class="card">
+                <span class="level">Nivel Intermedio</span>
+                <h3>Club de Conversación</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray);">Mejora tu fluidez y pierde el miedo a hablar.</p>
+                <ul>
+                    <li>Debates semanales</li>
+                    <li>Corrección de pronunciación</li>
+                    <li>Material audiovisual</li>
+                </ul>
+                <span class="price">$45<span style="font-size: 1rem; font-weight: normal;">/mes</span></span>
+                <button class="btn btn-primary" onclick="openPaymentModal('Club de Conversación', 45)">Inscribirme</button>
+            </div>
+
+            <!-- Curso 3 -->
+            <div class="card">
+                <span class="level">Nivel Avanzado</span>
+                <h3>Preparación TOEFL/IELTS</h3>
+                <p style="margin-bottom: 1rem; color: var(--gray);">Entrenamiento intensivo para exámenes de certificación.</p>
+                <ul>
+                    <li>Simulacros de examen</li>
+                    <li>Técnicas de redacción</li>
+                    <li>Asesoría personalizada</li>
+                </ul>
+                <span class="price">$60<span style="font-size: 1rem; font-weight: normal;">/mes</span></span>
+                <button class="btn btn-primary" onclick="openPaymentModal('Preparación TOEFL/IELTS', 60)">Inscribirme</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modal de Pasarela de Pago -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePaymentModal()">&times;</span>
+            <div class="modal-header">
+                <h3>Completar Inscripción</h3>
+                <p style="color: var(--gray); margin-top: 0.5rem;">Curso: <strong id="courseName"></strong></p>
+                <p style="font-size: 1.5rem; font-weight: bold; color: var(--dark); margin-top: 0.5rem;">Total: $<span id="coursePrice"></span></p>
+            </div>
+            
+            <div class="payment-methods">
+                <!-- Tarjeta de Crédito (Stripe) -->
+                <button class="btn btn-stripe" onclick="processPayment('stripe')">💳 Pagar con Tarjeta (Stripe)</button>
+                
+                <!-- PayPal -->
+                <button class="btn btn-paypal" onclick="processPayment('paypal')">Pagar con PayPal</button>
+                
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 0.5rem 0;">
+                
+                <!-- Gestión por WhatsApp (Ideal para transferencias, Zelle, Pago Móvil) -->
+                <button class="btn btn-whatsapp" onclick="processPayment('whatsapp')">💬 Pagar vía WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sophia Velasquez. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Lógica del Modal
+        const modal = document.getElementById('paymentModal');
+        let currentCourse = '';
+        let currentPrice = 0;
+
+        function openPaymentModal(course, price) {
+            currentCourse = course;
+            currentPrice = price;
+            document.getElementById('courseName').innerText = course;
+            document.getElementById('coursePrice').innerText = price;
+            modal.classList.add('active');
+        }
+
+        function closePaymentModal() {
+            modal.classList.remove('active');
+        }
+
+        // Cerrar al hacer clic fuera del modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closePaymentModal();
+            }
+        }
+
+        // Procesar opciones de pago
+        function processPayment(method) {
+            if (method === 'whatsapp') {
+                // Reemplaza el número con el número real de la academia (incluyendo código de país, ej: 58)
+                const phoneNumber = "584141234567"; 
+                const message = `¡Hola teacher Sophia! Me gustaría inscribirme en el curso *${currentCourse}* (Precio: $${currentPrice}). ¿Cuáles son los métodos de pago disponibles (Zelle, Pago Móvil, etc.)?`;
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            } 
+            else if (method === 'stripe') {
+                alert("Aquí iría la redirección a Stripe Checkout.");
+                // Código real: window.location.href = "https://buy.stripe.com/tu-enlace-de-pago";
+            }
+            else if (method === 'paypal') {
+                alert("Aquí iría la redirección a PayPal.");
+                // Código real: window.location.href = "https://paypal.me/tu-usuario/" + currentPrice;
+            }
+            closePaymentModal();
+        }
+    </script>
+</body>
+</html><script>
+    // ... (resto del código igual) ...
+
+    // Procesar opciones de pago
+    function processPayment(method) {
+        if (method === 'whatsapp') {
+            // Número actualizado correctamente
+            const phoneNumber = "584146503348"; // Formato internacional para Venezuela (58 + número sin el 0 inicial)
+            const message = `¡Hola teacher Sophia! Me gustaría inscribirme en el curso *${currentCourse}* (Precio: $${currentPrice}). ¿Cuáles son los métodos de pago disponibles?`;
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        } 
+        else if (method === 'stripe') {
+            alert("Aquí iría la redirección a Stripe Checkout.");
+        }
+        else if (method === 'paypal') {
+            alert("Aquí iría la redirección a PayPal.");
+        }
+        closePaymentModal();
+    }
+</script>
+
